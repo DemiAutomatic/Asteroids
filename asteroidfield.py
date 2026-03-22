@@ -1,13 +1,15 @@
-import pygame
 import random
+
+import pygame
+
 from asteroid import Asteroid
 from constants import (
+    ASTEROID_KINDS,
     ASTEROID_MAX_RADIUS,
     ASTEROID_MIN_RADIUS,
-    ASTEROID_KINDS,
     ASTEROID_SPAWN_RATE_SECONDS,
-    SCREEN_WIDTH,
     SCREEN_HEIGHT,
+    SCREEN_WIDTH,
 )
 
 
@@ -48,7 +50,6 @@ class AsteroidField(pygame.sprite.Sprite):
         if self.spawn_timer > ASTEROID_SPAWN_RATE_SECONDS:
             self.spawn_timer = 0
 
-            # spawn a new asteroid at a random edge
             edge = random.choice(self.edges)
             speed = random.randint(40, 100)
             velocity = edge[0] * speed
